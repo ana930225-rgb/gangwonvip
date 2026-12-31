@@ -84,7 +84,7 @@ section{padding:clamp(72px,9vw,130px) 0}
 <label>짐 (없으면 비워 두세요)<input id="bag" placeholder="예: 골프백 2개"></label>
 <label>돌아오는 일정<input id="back" placeholder="예: 아직 몰라요"></label>
 <div id="out" class="w"></div>
-<a class="btn main" id="send" href="#">문자로 보내기</a><a class="btn line" id="copy" href="#">내용 복사</a></form></div></section>
+<a class="btn main w" id="send" href="#">문자로 보내기</a><a class="btn line w" id="copy" href="#">카톡에 붙여넣기용 복사</a><p id="done" class="w" role="status" style="min-height:1.6em;text-align:center;color:var(--gold)"></p></form></div></section>
 <section style="padding-top:0"><div class="in two"><div><h2>자주 묻는 것</h2><div style="margin-top:18px"><details><summary>요금은 어떻게 내나요?</summary><p>강원랜드 VIP 고객님의 대형택시 이용 요금은 강원랜드에서 결제해요. 대상이 되는지는 예약 상담 때 확인해 주세요.</p></details><details><summary>골프채도 옮겨 주나요?</summary><p>네. 고객님은 호텔 로비에 내려 드리고, 골프채는 하이원CC까지 서비스로 옮겨 드려요. 예약할 때 골프백 개수를 알려 주세요.</p></details><details><summary>경남 다른 지역도 되나요?</summary><p>네. 창원, 마산, 진해, 김해, 거제는 물론 경남 어느 지역이든 상담해 드려요.</p></details><details><summary>가는 길에 쉬어 갈 수 있나요?</summary><p>네. 쉬고 싶으시면 기사님께 편하게 말씀해 주세요.</p></details><details><summary>돌아오는 것도 예약되나요?</summary><p>네. 돌아오는 일정을 알려 주시면 함께 상담해 드려요.</p></details><details><summary>몇 명까지 타요?</summary><p>기사님 빼고 최대 6명까지 타요.</p></details></div></div><div><h2>예약, 상담</h2><p class="lead">24시간 전화 문의가 가능해요.</p><div class="contact"><a href="tel:01020298289"><span>전화</span><b>010-2029-8289</b></a><a href="https://pf.kakao.com/_RxhVeX/chat"><span>카카오톡 채널</span><b>상담하기</b></a><a href="https://open.kakao.com/o/sGKtGzVi"><span>카카오톡 오픈채팅</span><b>문의하기</b></a></div></div></div></section></main><footer><img src="img/logo-full.png" alt="김해공항대형밴 콜센타24 로고" loading="lazy"><p>김해공항대형밴 콜센타24, 강원랜드 VIP 이동<br>대형택시, 고급택시 010-2029-8289</p><p>일부 사진은 배경과 번호판을 정리했어요. 실내 색은 배차되는 차에 따라 다를 수 있어요.</p><p>더 나은 안내를 위해 방문 분석 도구(Microsoft Clarity)를 사용해요. 화면에서 움직인 모습이 기록되며, 적는 칸의 내용은 가려져요.</p></footer><nav class="bar"><a class="c" href="tel:01020298289">전화 걸기</a><a href="#ask">문자 상담</a><a class="k" href="https://pf.kakao.com/_RxhVeX/chat">카카오톡</a></nav><script>{
 const $=id=>document.getElementById(id);
 function msg(){
@@ -99,6 +99,7 @@ function msg(){
 function draw(){const m=msg();$('out').textContent=m;}
 $('send').addEventListener('click',e=>{e.preventDefault();location.href='sms:01020298289?body='+encodeURIComponent(msg());});
 $('f').addEventListener('input',draw);$('f').addEventListener('change',draw);draw();
-$('copy').addEventListener('click',e=>{e.preventDefault();navigator.clipboard.writeText(msg()).then(()=>{$('copy').textContent='복사됐어요';setTimeout(()=>$('copy').textContent='내용 복사',1500)});});
+$('copy').addEventListener('click',e=>{e.preventDefault();const say=t=>$('done').textContent=t;const bad=()=>say('복사가 안 됐어요. 위 글을 길게 눌러 복사해 주세요.');try{navigator.clipboard.writeText(msg()).then(()=>say('복사됐어요. 카톡 창에 붙여넣어 주세요.'),bad)}catch{bad()}});
+$('f').addEventListener('input',()=>$('done').textContent='');
 }</script><script>{const v=document.getElementById('v'),b=document.getElementById('vb');const t=()=>b.textContent=v.paused?'영상 재생':'영상 멈춤';v.addEventListener('play',t);v.addEventListener('pause',t);b.addEventListener('click',()=>v.paused?v.play().catch(t):v.pause());if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(t)}</script>
 </body></html>
